@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sorry, Princess</title>
+<meta name="claude:search" content="A glowing neon pink 3D rose that blooms open with realistic curved petals. Every petal has “Sorry, princess” written in all 99 languages. Soft music plays in the background. Looks like a neon rose on a dark wine background.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Poppins:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg1:#4a0f2f;--bg2:#12030b;--ink:#ffe6f1;--neon:#ff2d95;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,var(--bg1),var(--bg2) 78%);color:var(--ink);font-family:'Playfair Display',Georgia,serif;font-style:italic;text-align:center}
+#c{position:absolute;inset:0;cursor:pointer;touch-action:none}
+#c canvas{display:block;width:100%;height:100%;filter:drop-shadow(0 0 14px #ff2d95) drop-shadow(0 0 46px #ff2d9599)}
+h1{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);margin:1.1rem auto 0;max-width:92vw;font:500 clamp(1rem,3vw,1.55rem)/1.35 Poppins,system-ui,sans-serif;letter-spacing:.01em;color:#fff;text-wrap:balance;text-shadow:0 0 10px #ff7fc0,0 0 24px var(--neon);pointer-events:none}
+#tip{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 4.2rem);margin:0 .5rem;font-size:.95rem;opacity:.85;text-shadow:0 0 8px var(--neon);pointer-events:none}
+#cap{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 4.6rem);width:min(94vw,560px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .8rem;padding:.7rem .9rem;border-radius:16px;background:#2a0a1cd9;border:2px solid #ff2d95;box-shadow:0 0 16px #ff2d95aa;opacity:0;pointer-events:none;text-align:center}
+#cap .ln span{display:block;color:#fff;font-size:1.05rem;text-shadow:0 0 8px #ff2d95}
+#cap .ln small{display:block;font-size:.7rem;opacity:.75}
+#play{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 1rem);padding:.7rem 1.4rem;border-radius:99px;border:2px solid #ff9ed0;background:#2a0a1ccc;color:#fff;font:italic 700 1.05rem 'Playfair Display',Georgia,serif;text-shadow:0 0 8px var(--neon);box-shadow:0 0 14px var(--neon),inset 0 0 12px #ff2d9566;cursor:pointer}
+#play:focus-visible{outline:3px solid #fff}
+</style>
+</head>
+<body>
+<div id="c" aria-label="A glowing 3D pink rose. Tap to open or close it."></div>
+<h1>Sorry yaar, mene tumhy bhot hurt kiya hai, yaar maaf kardo please 🥺</h1>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+var L=[["Sorry, princess","English"],["Lo siento, princesa","Spanish"],["Désolé, princesse","French"],["Es tut mir leid, Prinzessin","German"],["Scusa, principessa","Italian"],["Desculpa, princesa","Portuguese"],["Sorry, prinses","Dutch"],["Förlåt, prinsessa","Swedish"],["Beklager, prinsesse","Norwegian"],["Undskyld, prinsesse","Danish"],["Anteeksi, prinsessa","Finnish"],["Przepraszam, księżniczko","Polish"],["Promiňte, princezno","Czech"],["Prepáč, princezná","Slovak"],["Bocsáss meg, hercegnő","Hungarian"],["Iartă-mă, prințesă","Romanian"],["Извини, принцесса","Russian"],["Вибач, принцесо","Ukrainian"],["Прости, принцесо","Bulgarian"],["Опрости, принцезо","Serbian"],["Oprosti, princezo","Croatian"],["Oprosti, princesa","Slovenian"],["Συγγνώμη, πριγκίπισσα","Greek"],["Üzgünüm, prenses","Turkish"],["Piedod, princese","Latvian"],["Atsiprašau, princese","Lithuanian"],["Vabandust, printsess","Estonian"],["Prosti, princeza","Bosnian"],["Fal, princeshë","Albanian"],["Извини, принцезо","Macedonian"],["Прабач, прынцэса","Belarusian"],["Limbisa ngai, mwana mokonzi","Lingala"],["Mér þykir leitt, prinsessa","Icelandic"],["Tá brón orm, banphrionsa","Irish"],["Mae'n ddrwg gen i, dywysoges","Welsh"],["Tha mi duilich, banrigh","Scottish Gaelic"],["Perdó, princesa","Catalan"],["Sentim, princesa","Valencian"],["Perdón, princesa","Galician"],["Barkatu, printzesa","Basque"],["Et deet mir leed, Prinzessin","Luxembourgish"],["Skuza, prinċipessa","Maltese"],["Fyrigev, prinsessa","Faroese"],["Pardon, princino","Esperanto"],["آسف يا أميرة","Arabic"],["متاسفم، شاهزاده","Persian"],["معاف کرنا، شہزادی","Urdu"],["माफ़ करना, राजकुमारी","Hindi"],["ক্ষমা করো, রাজকন্যা","Bengali"],["மன்னிக்கவும், இளவரசி","Tamil"],["క్షమించు, యువరాణి","Telugu"],["ക്ഷമിക്കൂ, രാജകുമാരി","Malayalam"],["ಕ್ಷಮಿಸು, ರಾಜಕುಮಾರಿ","Kannada"],["માફ કરજો, રાજકુમારી","Gujarati"],["माफ कर, राजकुमारी","Marathi"],["ਮਾਫ਼ ਕਰਨਾ, ਰਾਜਕੁਮਾਰੀ","Punjabi"],["क्षमा गर्नुहोस्, राजकुमारी","Nepali"],["සමාවෙන්න, කුමරිය","Sinhala"],["Bibore, prenses","Kurdish"],["ببوره، شازادګۍ","Pashto"],["סליחה, נסיכה","Hebrew"],["ይቕሬታ, ልኡልቲ","Tigrinya"],["Pole, binti mfalme","Swahili"],["Pepani, mfumukazi","Chichewa"],["Pamusoroi, mambokadzi","Shona"],["Ngiyaxolisa, nkosazana","Zulu"],["Uxolo, nkosazana","Xhosa"],["Jammer, prinses","Afrikaans"],["Pardon, prensès","Haitian Creole"],["Sori, prinsesa","Tagalog"],["Maaf, putri","Indonesian"],["Maaf, puteri","Malay"],["Xin lỗi, công chúa","Vietnamese"],["ขอโทษนะ เจ้าหญิง","Thai"],["ຂໍໂທດ, ເຈົ້າຍິງ","Lao"],["សូមទោស ព្រះនាង","Khmer"],["ဆောရီး မင်းသမီး","Burmese"],["对不起，公主","Chinese (Simplified)"],["對不起，公主","Chinese (Traditional)"],["ごめんね、お姫様","Japanese"],["미안해요, 공주님","Korean"],["Уучлаарай, гүнж","Mongolian"],["Кечир, ханшайым","Kazakh"],["Kechiring, malika","Uzbek"],["Кечирим, ханзаада","Kyrgyz"],["Bağışla, şahzadə","Azerbaijani"],["Ներիր, արքայադուստր","Armenian"],["ბოდიში, პრინცესა","Georgian"],["Sorry, prinsesse","Frisian"],["Iga raalli ahow, amiirad","Somali"],["E ma binu, ọmọ-binrin","Yoruba"],["Gafara, gimbiya","Hausa"],["Aloha, e kala mai e ke kamāliʻiwahine","Hawaiian"],["Aroha mai, ōna kuini","Maori"],["Fakamolemole, ʻofefine ʻeiki","Tongan"],["Thov txim, ntxhais huab tais","Hmong"],["Ntshwarele, khosatsana","Sesotho"],["Ignosce mihi, principissa","Latin"],["क्षमस्व, राजकुमारि","Sanskrit"]];
+var box=document.getElementById('c'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(R.domElement);
+var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,60);
+S.add(new THREE.AmbientLight(0xffffff,.85));
+var pl=new THREE.PointLight(0xffd0e6,.35,0);pl.position.set(0,2.6,1.5);S.add(pl);
+var pl2=new THREE.PointLight(0xb040ff,.3,0);pl2.position.set(-2,1,-2);S.add(pl2);
+var dl=new THREE.DirectionalLight(0xffffff,.3);dl.position.set(2,4,3);S.add(dl);
+var zm=1,zb=4.8,drag=0,ptr={};
+function cam(){var z=zb/zm;C.position.set(0,z*.52,z);C.lookAt(0,.7,0)}
+function fit(){var w=innerWidth,h=innerHeight,a=w/h;R.setSize(w,h);C.aspect=a;C.updateProjectionMatrix();var z=a<1?4.8*.85/a:4.8;zb=Math.min(z,10);cam()}
+addEventListener('resize',fit);fit();
+function geo(w,h,cup,curl,zo){
+ var g=new THREE.PlaneGeometry(1,1,10,18),p=g.attributes.position;
+ for(var i=0;i<p.count;i++){
+  var u=p.getX(i)+.5,v=p.getY(i)+.5;
+  var pw=v<.75?.35+.65*Math.sin(v/.75*Math.PI/2):Math.sqrt(Math.max(0,1-Math.pow((v-.75)/.25,2)));
+  var x=(u-.5)*2*pw;
+  p.setXYZ(i,x*w/2,v*h,cup*x*x*w-curl*Math.pow(v,4)*h+zo);
+ }
+ g.computeVertexNormals();return g;
+}
+var rose=new THREE.Group();S.add(rose);
+var rings=[[3,.05,.5,.8,-.05],[5,.13,.7,1,.05],[7,.25,.9,1.2,.3],[9,.38,1.05,1.35,.55],[10,.52,1.2,1.5,.85],[11,.67,1.3,1.55,1.15]];
+var P=[];
+function pwf(v){return v<.75?.35+.65*Math.sin(v/.75*Math.PI/2):Math.sqrt(Math.max(0,1-Math.pow((v-.75)/.25,2)))}
+function tex(k){
+ var c=document.createElement('canvas');c.width=768;c.height=960;
+ var x=c.getContext('2d'),W=768,H=960,l=56+k*1.2;
+ var g=x.createLinearGradient(0,H,0,0);g.addColorStop(0,'hsl(338,92%,'+(l-12)+'%)');g.addColorStop(.55,'hsl(336,92%,'+l+'%)');g.addColorStop(1,'hsl(334,94%,'+(l+4)+'%)');
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(120,0,60,.18)';x.lineWidth=3;
+ for(var i=-4;i<=4;i++){x.beginPath();x.moveTo(W/2,H);x.quadraticCurveTo(W/2+i*84,H*.5,W/2+i*100,H*.08);x.stroke()}
+ var r=x.createRadialGradient(W/2,H*.4,20,W/2,H*.4,W*.75);r.addColorStop(0,'rgba(255,255,255,0)');r.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=r;x.fillRect(0,0,W,H);
+ x.shadowColor='#d4005f';x.shadowBlur=8;x.strokeStyle='#d4005f';x.lineWidth=7;x.strokeRect(6,6,W-12,H-12);x.shadowBlur=0;x.strokeStyle='#ff2d95';x.lineWidth=3;x.strokeRect(6,6,W-12,H-12);
+ var T=L.map(function(s){return s[0]}),rot=(k*17)%99;T=T.slice(rot).concat(T.slice(0,rot));
+ var fs=34,ln,lh;
+ for(;fs>=10;fs--){
+  x.font='italic 700 '+fs+'px "Playfair Display",Georgia,serif';lh=fs*1.32;ln=[];var cur='',y=H*.2;
+  T.forEach(function(s){var tt=cur?cur+'  ·  '+s:s,mw=W*.8*Math.min(1,pwf(1-y/H)+.02);
+   if(cur&&x.measureText(tt).width>mw){ln.push(cur);y+=lh;cur=s}else cur=tt});
+  ln.push(cur);
+  if(H*.2+ln.length*lh<H*.93)break;
+ }
+ x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+ ln.forEach(function(s,i){var y=H*.2+i*lh;
+  x.shadowBlur=0;x.strokeStyle='#000';x.lineWidth=fs*.2;x.strokeText(s,W/2,y);
+  x.shadowBlur=0;x.fillStyle='#fff';x.fillText(s,W/2,y)});
+ return c;
+}
+rings.forEach(function(g,k){
+ var n=g[0],r=g[1],w=g[2],h=g[3],geom=geo(w,h,.22,.28+k*.03,0);
+ var t1=new THREE.CanvasTexture(tex(k)),t2=t1.clone();t1.anisotropy=t2.anisotropy=R.capabilities.getMaxAnisotropy();
+ t2.wrapS=THREE.RepeatWrapping;t2.repeat.x=-1;t2.offset.x=1;t1.needsUpdate=t2.needsUpdate=true;
+ function mt(t,s){return new THREE.MeshStandardMaterial({map:t,roughness:1,metalness:0,side:s})}
+ var m1=mt(t1,THREE.FrontSide),m2=mt(t2,THREE.BackSide);
+ for(var j=0;j<n;j++){
+  var mg=new THREE.Group();mg.add(new THREE.Mesh(geom,m1),new THREE.Mesh(geom,m2));mg.rotation.y=Math.PI;
+  var tg=new THREE.Group();tg.position.z=r;tg.add(mg);
+  var yg=new THREE.Group();yg.rotation.y=j*Math.PI*2/n+k*.8;yg.add(tg);rose.add(yg);
+  P.push({tg:tg,mg:mg,h:h,k:k,j:j,n:n,c:-Math.atan2(r+.05,h*.85),o:g[4],ph:Math.random()*6});
+ }
+});
+var gc=document.createElement('canvas');gc.width=gc.height=256;var gx=gc.getContext('2d'),gr=gx.createRadialGradient(128,128,0,128,128,128);
+gr.addColorStop(0,'rgba(255,110,185,.9)');gr.addColorStop(.4,'rgba(255,45,149,.35)');gr.addColorStop(1,'rgba(255,45,149,0)');gx.fillStyle=gr;gx.fillRect(0,0,256,256);
+var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:.5}));halo.scale.set(6.5,6.5,1);halo.position.set(0,.8,-1.2);S.add(halo);
+function leaf(y,a,s){var m=new THREE.Mesh(geo(.5*s,1*s,.1,.15,0),new THREE.MeshStandardMaterial({color:0x1f9d55,emissive:0x0a5a2a,roughness:.6,side:THREE.DoubleSide}));var g=new THREE.Group();g.add(m);g.position.y=y;g.rotation.y=a;m.rotation.x=-1.1;rose.add(g)}
+var st=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,3.2,12),new THREE.MeshStandardMaterial({color:0x1f9d55,emissive:0x0a4a22,roughness:.5}));st.position.y=-1.6;rose.add(st);
+leaf(-.8,.6,1);leaf(-1.4,3.8,1.1);
+var buc=document.createElement('canvas');buc.width=buc.height=256;var bux=buc.getContext('2d'),bug=bux.createLinearGradient(0,256,0,0);
+bug.addColorStop(0,'#c2185b');bug.addColorStop(.6,'#e91e8c');bug.addColorStop(1,'#ff4fa3');bux.fillStyle=bug;bux.fillRect(0,0,256,256);
+bux.strokeStyle='rgba(120,0,60,.35)';bux.lineWidth=5;
+for(var q=0;q<7;q++){bux.beginPath();bux.moveTo(0,q*40+10);bux.quadraticCurveTo(128,q*40-30,256,q*40+10);bux.stroke()}
+var budM=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(buc),roughness:1,emissive:0x550022,emissiveIntensity:.3});
+var budG=new THREE.Group(),budB=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),budM),budT=new THREE.Mesh(new THREE.ConeGeometry(.075,.22,16),budM);
+budB.scale.set(1,1.7,1);budT.position.y=.33;budG.add(budB,budT);budG.position.y=.62;rose.add(budG);
+var N=160,pp=new Float32Array(N*3);for(var i=0;i<N*3;i++)pp[i]=(Math.random()-.5)*(i%3==1?4:5);
+var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+var sp=new THREE.Points(pg,new THREE.PointsMaterial({color:0xff7fc0,size:.05,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(sp);
+var b=0,target=0,clock=new THREE.Clock(),TL=P.filter(function(p){return p.k>=3}),ti=0,t0=0,es=0,lastI=-99,v1=new THREE.Vector3(),v2=new THREE.Vector3(),v3=new THREE.Vector3(),ov=new THREE.Vector3(),lk=new THREE.Vector3();
+setTimeout(function(){target=1},800);
+box.addEventListener('click',function(){if(drag<4)target=target?0:1});
+box.addEventListener('wheel',function(e){lastI=clock.elapsedTime;e.preventDefault();zm=Math.max(.6,Math.min(3,zm*(e.deltaY<0?1.1:.9)));cam()},{passive:false});
+box.addEventListener('pointerdown',function(e){lastI=clock.elapsedTime;ptr[e.pointerId]=[e.clientX,e.clientY];drag=0;box.setPointerCapture(e.pointerId)});
+box.addEventListener('pointermove',function(e){var p=ptr[e.pointerId];if(!p)return;var ks=Object.keys(ptr);
+ if(ks.length==2){var o=ptr[ks[0]==e.pointerId?ks[1]:ks[0]],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]);if(d0>0)zm=Math.max(.6,Math.min(3,zm*d1/d0));cam();drag=9}
+ else{var dx=e.clientX-p[0];rose.rotation.y+=dx*.01;if(Math.abs(dx)>1)drag++}
+ p[0]=e.clientX;p[1]=e.clientY});
+function up(e){delete ptr[e.pointerId]}
+box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+function cl(x){return Math.max(0,Math.min(1,x))}
+var capEl=document.getElementById('cap')||document.createElement('div'),capI=-1,CN=['English','Urdu','Pashto','Chinese (Simplified)','Russian'];
+function cline(e){return '<div class="ln"><span dir="auto">'+e[0]+'</span><small>'+e[1]+'</small></div>'}
+function capHTML(n){
+ var h='',used={English:1,Urdu:1,Pashto:1,'Chinese (Simplified)':1,'Chinese (Traditional)':1,Russian:1},cnt=0,j=0;
+
+ while(cnt<6&&j<99){var e=L[(n*6+j*7+5)%99];j++;if(!used[e[1]]){used[e[1]]=1;cnt++;h+=cline(e)}}
+ return h;
+}
+function ease(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+(function loop(){
+ var dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ b+=Math.sign(target-b)*Math.min(Math.abs(target-b),dt/10);
+ P.forEach(function(p,i){
+  var x=b*1.75-(5-p.k)*.14-(p.j/p.n)*.08,e=ease(x);
+  p.tg.rotation.x=p.c+(p.o-p.c)*e+Math.sin(t*1.1+p.ph)*.012*e;
+  p.tg.rotation.z=Math.sin(e*Math.PI)*.07*(p.j%2?1:-1);
+ });
+ var s=.88+.12*ease(b);rose.scale.set(s,s,s);budG.scale.setScalar(.55+.45*ease(b));
+ rose.rotation.y+=dt*(.12+.2*b)*(1-.85*es);
+ rose.updateMatrixWorld(true);
+ var tp=TL[ti%TL.length],u=t-t0,eT=0;
+ if(b>.97&&t-lastI>7){
+  if(u<1.8)eT=ease(u/1.8);else if(u<4.2)eT=1;else if(u<5.8)eT=1-ease((u-4.2)/1.6);else if(u<6.3)eT=0;else{ti++;t0=t}
+ }else t0=t;
+ es+=(eT-es)*Math.min(1,dt*5);
+ if(capI!==ti){capI=ti;capEl.innerHTML=capHTML(ti)}
+ capEl.style.opacity=cl((es-.4)/.4);
+ var zz=zb/zm;ov.set(0,zz*.52,zz);
+ if(es>.002){
+  tp.tg.localToWorld(v1.set(0,tp.h*.55,0));
+  v2.set(0,0,1).transformDirection(tp.mg.matrixWorld);v2.y+=.6;v2.normalize();
+  v3.copy(v1).addScaledVector(v2,1.3);
+  C.position.lerpVectors(ov,v3,es);lk.set(0,.7,0).lerp(v1,es);C.lookAt(lk);
+ }else{C.position.copy(ov);C.lookAt(0,.7,0)}
+ var a=sp.geometry.attributes.position;for(var i=0;i<N;i++){var y=a.getY(i)+dt*.12;a.setY(i,y>2.5?-1.5:y)}a.needsUpdate=true;
+ pl.intensity=.3+.15*b+Math.sin(t*2)*.05;halo.material.opacity=.15+.15*b+Math.sin(t*1.6)*.03;
+ R.render(S,C);requestAnimationFrame(loop);
+})();
+/* love + sorry theme: slow piano, strings, heartbeat, reverb (WebAudio) */
+var A,master,nb,step=0,nxt=0,muted=false,btn=document.getElementById('play')||document.createElement('button'),E=60/58/2;
+var chords=[[57,60,64],[53,57,60],[55,60,64],[55,59,62]],bass=[45,41,36,43];
+var mel=[[76,0,0,0,74,0,72,0],[72,0,0,0,69,0,0,0],[67,0,72,0,76,0,0,0],[74,0,0,0,71,0,67,0]],pat=[0,1,2,1,0,1,2,1];
+function mf(m){return 440*Math.pow(2,(m-69)/12)}
+function tone(f,t,d,ty,v,at,dst,det,vib){
+ var o=A.createOscillator(),g=A.createGain();o.type=ty;o.frequency.value=f;if(det)o.detune.value=det;
+ if(vib){var l=A.createOscillator(),lg=A.createGain();l.frequency.value=5;lg.gain.value=f*.006;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+d+.05)}
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g);g.connect(dst||master);o.start(t);o.stop(t+d+.05);
+}
+function piano(m,t,v){var f=mf(m);tone(f,t,1.8,'triangle',v,.008);tone(f*2,t,.8,'sine',v*.3,.005)}
+function pad(m,t){var lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;lp.connect(master);[-9,9].forEach(function(d){tone(mf(m),t,4.6,'sawtooth',.011,1.5,lp,d)})}
+function beat(t,v){var o=A.createOscillator(),g=A.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(40,t+.14);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g);g.connect(master);o.start(t);o.stop(t+.3)}
+function play(s,t){
+ var q=s%8,ci=(s>>3)%4;
+ if(q==0){chords[ci].forEach(function(m){pad(m,t)});tone(mf(bass[ci]),t,4.2,'sine',.3,.06)}
+ piano(chords[ci][pat[q]]+12,t,q%2?.035:.055);
+ if(mel[ci][q])tone(mf(mel[ci][q]),t,2.6,'sine',.075,.1,null,0,true);
+ if(q%4==0){beat(t,.26);beat(t+.3,.15)}
+}
+function sched(){if(A.state!=='running')return;while(nxt<A.currentTime+.3){play(step,nxt);nxt+=E;step++}}
+function upd(){btn.textContent=muted?'♪ Music off':(A.state==='running'?'♪ Music on':'♪ Tap anywhere for music')}
+function startAudio(){
+ A=new(window.AudioContext||window.webkitAudioContext)();
+ master=A.createGain();master.gain.value=.7;
+ var lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;master.connect(lp);lp.connect(A.destination);
+ var len=A.sampleRate*3,ib=A.createBuffer(2,len,A.sampleRate);
+ for(var ch=0;ch<2;ch++){var d=ib.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+ var cv=A.createConvolver();cv.buffer=ib;var wg=A.createGain();wg.gain.value=.5;master.connect(cv);cv.connect(wg);wg.connect(lp);
+ var cb=A.createBuffer(1,A.sampleRate*4,A.sampleRate),cd=cb.getChannelData(0);for(var i=0;i<cd.length;i++)cd[i]=Math.random()<.0006?(Math.random()*2-1)*.8:0;
+ var cs=A.createBufferSource();cs.buffer=cb;cs.loop=true;var cf=A.createBiquadFilter();cf.type='highpass';cf.frequency.value=1500;var cg=A.createGain();cg.gain.value=.05;cs.connect(cf);cf.connect(cg);cg.connect(lp);cs.start();
+ nxt=A.currentTime+.2;setInterval(sched,100);
+ A.onstatechange=function(){if(A.state==='running'&&nxt<A.currentTime)nxt=A.currentTime+.2;upd()};
+}
+function tryPlay(){if(A&&!muted&&A.state!=='running')A.resume().then(upd,function(){})}
+startAudio();tryPlay();upd();
+['pointerdown','pointerup','touchend','keydown','click'].forEach(function(e){addEventListener(e,tryPlay,{passive:true})});
+btn.addEventListener('click',function(){muted=!muted;if(muted)A.suspend();else A.resume();upd()});
+</script>
+</body>
+</html>
